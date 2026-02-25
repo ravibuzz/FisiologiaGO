@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado: Fisiologia do Ciclo Menstrual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #f3f4f6; }
+        .option-btn { transition: all 0.2s ease-in-out; }
+        .option-btn:hover:not(:disabled) { background-color: #e5e7eb; transform: translateX(4px); }
+        .option-correct { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #166534; }
+        .option-incorrect { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b; }
+        .option-disabled { opacity: 0.6; cursor: not-allowed; }
+        .explanation-box { display: none; animation: slideDown 0.3s ease-out forwards; }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased pb-12">
+
+    <!-- Header -->
+    <header class="bg-indigo-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-2xl font-bold"><i class="fas fa-stethoscope mr-2"></i> MedQuiz Pro</h1>
+                <p class="text-indigo-200 text-sm">Fisiologia do Ciclo Menstrual & Endométrio</p>
+            </div>
+            <div class="bg-indigo-800 px-6 py-2 rounded-full font-semibold border border-indigo-600 shadow-inner">
+                Acertos: <span id="score" class="text-green-400 text-xl">0</span> / 18
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 mt-8" id="quiz-container">
+        <div class="bg-white rounded-xl shadow-sm p-6 mb-8 border-l-4 border-indigo-500">
+            <h2 class="text-xl font-bold mb-2">Instruções</h2>
+            <p class="text-gray-600">Este simulado contém 18 questões de alto nível baseadas em fisiologia reprodutiva, ideal para provas de Residência Médica, ENARE e Revalida. Leia atentamente os casos clínicos. O gabarito comentado será exibido automaticamente após a seleção de uma alternativa.</p>
+        </div>
+
+        <div id="questions-area"></div>
+    </main>
+
+    <script>
+        const quizData = [
+            // TÓPICO 1
+            {
+                id: 1,
+                topic: "Tópico 1: Dinâmica Folicular e Marcadores de Reserva Ovariana",
+                text: "Uma paciente de 36 anos, nuligesta, procura ambulatório de reprodução humana com desejo de engravidar após 1 ano de tentativas infrutíferas. Seus ciclos menstruais são regulares (28-29 dias). Na avaliação da reserva ovariana, o hormônio anti-mülleriano (AMH) foi solicitado. Sobre a biologia desse marcador e sua aplicação clínica, assinale a alternativa correta:",
+                options: [
+                    "O AMH apresenta grande flutuação ao longo do ciclo menstrual, devendo ser dosado preferencialmente na fase lútea média para garantir maior acurácia.",
+                    "Níveis elevados de AMH garantem uma alta taxa de nascidos vivos, pois este hormônio é o principal preditor direto da qualidade oocitária, superando o fator idade.",
+                    "O AMH é secretado pelas células da teca interna dos folículos dominantes, atuando como um estimulador local para o pico de hormônio luteinizante (LH).",
+                    "A dosagem do AMH reflete indiretamente a quantidade de folículos pré-antrais e antrais pequenos, sendo uma glicoproteína produzida pelas células da granulosa.",
+                    "A redução progressiva do AMH na transição menopausal ocorre em paralelo ao aumento da Inibina B, refletindo a falência ovariana iminente."
+                ],
+                correctIndex: 3,
+                explanation: `<strong>Correta: D</strong>. O AMH é produzido pelas células da granulosa de folículos em estágios primários de desenvolvimento (pré-antrais e antrais pequenos). Na prática clínica, é excelente para estimar quantitativamente o pool de folículos disponíveis (reserva ovariana).<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>A:</strong> O AMH é considerado um excelente marcador justamente por <em>não</em> apresentar grandes flutuações ao longo do ciclo menstrual, podendo ser dosado em qualquer dia.<br>
+                • <strong>B:</strong> O AMH avalia a <em>quantidade</em> da reserva ovariana, e não a <em>qualidade</em> dos oócitos. A idade cronológica continua sendo o melhor preditor de qualidade oocitária.<br>
+                • <strong>C:</strong> O AMH não é secretado pela teca, mas pela granulosa, e não tem função de induzir pico de LH.<br>
+                • <strong>E:</strong> A Inibina B, assim como o AMH, também <em>cai</em> na transição menopausal, pois reflete a atividade folicular que está em declínio.`
+            },
+            {
+                id: 2,
+                topic: "Tópico 1: Dinâmica Folicular e Marcadores de Reserva Ovariana",
+                text: "O desenvolvimento folicular ovariano é um processo contínuo que se inicia ainda na vida intrauterina. Durante o acompanhamento de um casal em investigação de infertilidade primária, é essencial compreender a fisiologia da foliculogênese. A respeito da cronologia e da atresia folicular, é correto afirmar:",
+                options: [
+                    "O pico da reserva ovariana, caracterizado pelo número máximo de células germinativas, ocorre no momento do nascimento, reduzindo-se pela metade até a puberdade.",
+                    "Em cada ciclo menstrual normal, o recrutamento folicular envolve o desenvolvimento simultâneo de aproximadamente 1.000 folículos, dos quais a imensa maioria sofrerá atresia independentemente do uso de contraceptivos hormonais.",
+                    "A atresia folicular é um processo inflamatório mediado por prostaglandinas que cessa completamente durante o uso contínuo de anticoncepcionais orais combinados, preservando a fertilidade.",
+                    "A transição do folículo primordial para folículo primário é estritamente dependente da elevação do FSH nos primeiros dias do ciclo menstrual.",
+                    "A coorte de folículos antrais recrutada a cada ciclo é selecionada exclusivamente pela ação do LH sobre a camada basal do ovário."
+                ],
+                correctIndex: 1,
+                explanation: `<strong>Correta: B</strong>. A cada ciclo, cerca de 1.000 folículos iniciam seu desenvolvimento (recrutamento), mas apenas um (geralmente) alcança a maturidade total; a esmagadora maioria sofre apoptose (atresia). Isso ocorre independentemente do uso de anticoncepcionais, que bloqueiam a ovulação, mas não o esgotamento do pool folicular base.<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>A:</strong> O pico do número de folículos ocorre durante a <em>vida intrauterina</em> (em torno de 16-20 semanas de gestação), e não ao nascimento.<br>
+                • <strong>C:</strong> Os anticoncepcionais inibem o eixo, evitando a ovulação, mas <em>não</em> impedem a atresia basal contínua dos folículos primordiais.<br>
+                • <strong>D:</strong> A transição do folículo primordial para primário e secundário inicial é independente das gonadotrofinas (ocorre de forma autônoma). O FSH é necessário na fase antral em diante.<br>
+                • <strong>E:</strong> O recrutamento inicial depende fundamentalmente do FSH sobre a granulosa, não do LH.`
+            },
+            {
+                id: 3,
+                topic: "Tópico 1: Dinâmica Folicular e Marcadores de Reserva Ovariana",
+                text: "Durante a fase folicular inicial e média do ciclo menstrual, um peptídeo específico ganha destaque por seu papel na seleção do folículo dominante. Uma disfunção na secreção deste peptídeo poderia resultar em múltiplas ovulações espontâneas. O hormônio em questão e seu principal mecanismo de ação são, respectivamente:",
+                options: [
+                    "Inibina A; supressão seletiva da secreção de LH pela hipófise anterior.",
+                    "Inibina B; inibição seletiva da secreção de FSH, limitando o recrutamento folicular adicional.",
+                    "Estradiol; feedback positivo direto sobre os folículos antrais secundários, induzindo atresia.",
+                    "Progesterona; bloqueio precoce dos receptores de GnRH no hipotálamo ventromedial.",
+                    "Inibina B; estimulação do pico de LH para garantir a maturação final de múltiplos oócitos."
+                ],
+                correctIndex: 1,
+                explanation: `<strong>Correta: B</strong>. A Inibina B, produzida pelas células da granulosa na fase folicular, exerce feedback negativo seletivo sobre a secreção de FSH na hipófise anterior. Ao reduzir os níveis de FSH, ela promove um ambiente onde apenas o folículo mais maduro e sensível consegue sobreviver, garantindo a seleção do folículo dominante e induzindo atresia dos demais.<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>A:</strong> Inibina A tem pico na fase lútea, e seu alvo principal também é o FSH, além de ser um marcador do corpo lúteo.<br>
+                • <strong>C:</strong> Estradiol inibe o eixo (feedback negativo) na maior parte do tempo. O seu pico gera feedback positivo central (LH), não atua diretamente induzindo atresia.<br>
+                • <strong>D:</strong> A progesterona atua inibindo o eixo na fase lútea, não atua na seleção do folículo dominante na fase folicular precoce.<br>
+                • <strong>E:</strong> A Inibina B inibe o FSH, não estimula o pico de LH (papel do estradiol elevado).`
+            },
+            {
+                id: 4,
+                topic: "Tópico 1: Dinâmica Folicular e Marcadores de Reserva Ovariana",
+                text: "A teoria bicelular (ou das duas células) é um pilar para o entendimento da esteroidogênese ovariana. Em um cenário de estimulação ovariana controlada (FIV), uma medicação que bloqueie especificamente a enzima aromatase causará um impacto direto nessa cascata. Qual a melhor descrição anatômico-funcional dessa teoria?",
+                options: [
+                    "O LH age nas células da granulosa estimulando a produção de testosterona, que é convertida em estrona nas células da teca sob ação do FSH.",
+                    "As células da teca dependem do FSH para sintetizar colesterol, que migra para a granulosa onde o LH promove a clivagem em estradiol.",
+                    "O LH estimula as células da teca a produzirem androgênios a partir do colesterol, sendo estes androgênios convertidos em estradiol pelas células da granulosa sob estímulo do FSH.",
+                    "A inibina A, produzida pela teca interna, converte precursores androgênicos da granulosa em estradiol durante a fase lútea precoce.",
+                    "Ambas as camadas, teca e granulosa, possuem capacidade idêntica de sintetizar androgênios e estrogênios de forma independente, garantindo redundância fisiológica."
+                ],
+                correctIndex: 2,
+                explanation: `<strong>Correta: C</strong>. A teoria bicelular postula que, sob ação do LH, as células da <em>teca interna</em> captam colesterol e o transformam em androgênios (androstenediona/testosterona). Estes androgênios cruzam a membrana basal até as células da <em>granulosa</em>, onde a enzima aromatase, sob estímulo do FSH, converte-os em estrogênios.<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>A:</strong> Trocou os papéis. Granulosa produz estrogênio sob FSH; teca produz andrógeno sob LH.<br>
+                • <strong>B:</strong> O colesterol é captado pela teca, e o responsável por essa via é o LH.<br>
+                • <strong>D:</strong> Inibina não possui ação catalítica de aromatização.<br>
+                • <strong>E:</strong> As células têm funções complementares. A granulosa não forma androgênios e a teca não tem aromatase.`
+            },
+            {
+                id: 5,
+                topic: "Tópico 1: Dinâmica Folicular e Marcadores de Reserva Ovariana",
+                text: "Mulher de 28 anos, atleta de alta performance (maratonista), apresenta amenorreia há 8 meses. Nega uso de anabolizantes. Seu índice de massa corporal (IMC) é de 17,5 kg/m². A propedêutica laboratorial revela baixos níveis de LH, FSH e estradiol. A base fisiopatológica para o bloqueio da foliculogênese nesta paciente envolve:",
+                options: [
+                    "Falência ovariana prematura por esgotamento folicular secundário ao estresse oxidativo sistêmico crônico.",
+                    "Alteração da pulsatilidade do GnRH devido ao déficit energético e baixa massa gordurosa (redução de leptina), resultando em hipogonadismo hipogonadotrófico.",
+                    "Aumento sustentado do feedback positivo do estradiol, que leva ao bloqueio irreversível dos receptores de FSH na adeno-hipófise.",
+                    "Hiperplasia adrenal congênita de início tardio desencadeada pelo exercício intenso, gerando um ambiente ovariano hiperandrogênico.",
+                    "Produção excessiva de AMH pelo tecido adiposo residual, suprimindo o recrutamento de folículos primordiais."
+                ],
+                correctIndex: 1,
+                explanation: `<strong>Correta: B</strong>. Em pacientes com restrição calórica acentuada e baixa massa de gordura corporal, ocorre queda nos níveis de leptina e alteração de sinais metabólicos. O hipotálamo reduz a pulsatilidade do GnRH (amenorreia hipotalâmica funcional), resultando em baixos LH e FSH e anovulação.<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>A:</strong> Não há esgotamento folicular, os folículos estão presentes, apenas não recebem o estímulo central adequado.<br>
+                • <strong>C:</strong> Sem foliculogênese, os níveis de estradiol são baixos, o que impede qualquer feedback positivo.<br>
+                • <strong>D:</strong> Atletas de resistência tendem a ter hipogonadismo hipogonadotrófico, não hiperandrogenismo adrenal primário induzido por exercício.<br>
+                • <strong>E:</strong> O tecido adiposo não produz AMH.`
+            },
+            {
+                id: 6,
+                topic: "Tópico 1: Dinâmica Folicular e Marcadores de Reserva Ovariana",
+                text: "No contexto da reprodução humana assistida, a indução da ovulação (como na FIV) busca subverter um mecanismo fisiológico natural da mulher para otimizar os resultados. Qual alternativa descreve corretamente o racional fisiológico por trás da necessidade de utilizar gonadotrofinas exógenas nesses protocolos?",
+                options: [
+                    "A mulher é naturalmente monovulatória porque a Inibina A induz atresia em massa logo no primeiro dia do ciclo, necessitando de FSH exógeno para resgatar folículos já atrésicos.",
+                    "O uso de LH exógeno em altas doses isoladamente é capaz de recrutar múltiplos folículos primordiais e transformá-los em antrais em menos de 5 dias.",
+                    "O objetivo é mimetizar a fase lútea, utilizando progesterona em altas doses para criar um ambiente hiperestrogênico e favorecer o recrutamento folicular tardio.",
+                    "Busca-se promover o desenvolvimento simultâneo de múltiplos folículos, superando o equilíbrio natural (FSH, E2 e inibina) que suprimiria o recrutamento adicional e selecionaria apenas um folículo dominante.",
+                    "A administração de hCG na fase inicial do estímulo serve para bloquear o pico precoce de LH e evitar a luteinização prematura das células da teca."
+                ],
+                correctIndex: 3,
+                explanation: `<strong>Correta: D</strong>. A fisiologia natural feminina "freia" o desenvolvimento de múltiplos óvulos por meio da queda do FSH (provocada pelo feedback negativo do E2 e Inibina B). Na reprodução assistida, utilizam-se altas doses de FSH exógeno para manter o estímulo alto, impedindo a atresia da coorte e permitindo que vários folículos amadureçam.<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>A:</strong> A mulher é monovulatória pela regulação do FSH pelo E2 e Inibina B, não pela Inibina A (fase lútea).<br>
+                • <strong>B:</strong> Utiliza-se primariamente o FSH; o LH isolado não recruta folículos de forma autônoma.<br>
+                • <strong>C:</strong> O ambiente buscado é o da fase folicular. Progesterona inibiria o eixo no início.<br>
+                • <strong>E:</strong> O hCG é usado no <em>final</em> do protocolo para maturação final e trigger ovulatório, não no início.`
+            },
+
+            // TÓPICO 2
+            {
+                id: 7,
+                topic: "Tópico 2: Neuroendocrinologia e Eixo Hipotálamo-Hipófise-Ovário",
+                text: "O ciclo menstrual humano é orquestrado por uma complexa alternância de mecanismos de feedback retroativo. O momento crítico de transição entre o recrutamento folicular e a ovulação depende de uma mudança na resposta hipofisária. Esse gatilho ovulatório é classicamente caracterizado por:",
+                options: [
+                    "A inibição abrupta do GnRH pelos altos níveis de inibina B, permitindo que o LH armazenado na hipófise seja liberado em bolus.",
+                    "A mudança do feedback estrogênico de negativo para positivo, que ocorre quando o estradiol atinge níveis elevados e sustentados, disparando o pico de LH.",
+                    "O pico de progesterona secretada pela teca interna nas 48 horas que antecedem a ovulação, sensibilizando a hipófise ao FSH.",
+                    "A exaustão dos receptores de FSH no folículo dominante, que passa a captar ativamente o LH circulante, promovendo a ruptura folicular.",
+                    "O aumento exponencial de androgênios no meio do ciclo, que reverte o eixo para um estado anabólico temporal."
+                ],
+                correctIndex: 1,
+                explanation: `<strong>Correta: B</strong>. Durante a maior parte do ciclo, o estradiol inibe o LH e o FSH (feedback negativo). Quando atinge níveis altos e persistentes (> 200 pg/mL por 48h) gerados pelo folículo dominante, a resposta muda, resultando em um feedback positivo que ocasiona o pico de LH e a ovulação.<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>A:</strong> A inibina B inibe principalmente o FSH e não gera o pico de LH.<br>
+                • <strong>C:</strong> O gatilho principal é a persistência do estradiol, não da progesterona.<br>
+                • <strong>D:</strong> Não ocorre exaustão de receptores; o folículo expressa receptores de LH para se preparar para o pico, ativamente.<br>
+                • <strong>E:</strong> Androgênios não geram pico ovulatório.`
+            },
+            {
+                id: 8,
+                topic: "Tópico 2: Neuroendocrinologia e Eixo Hipotálamo-Hipófise-Ovário",
+                text: "Compreender a dinâmica da secreção de gonadotrofinas é essencial para a interpretação de exames hormonais em ginecologia. Uma elevação sutil, porém crucial, do Hormônio Folículo-Estimulante (FSH) marca o verdadeiro início de um novo ciclo ovariano. Qual é o momento e o motivo fisiológico para essa elevação?",
+                options: [
+                    "Ocorre no pico ovulatório (D14), impulsionado diretamente pelos altos níveis de inibina A produzidos pelo folículo de Graaf.",
+                    "Ocorre cerca de 2 a 3 dias antes da menstruação, motivada pela queda acentuada do estradiol e da progesterona secundária à regressão do corpo lúteo, removendo o feedback negativo central.",
+                    "Acontece no final da menstruação (D5 a D7), em resposta à inflamação e isquemia das artérias espiraladas do endométrio basal.",
+                    "Manifesta-se no meio da fase folicular, causado pelo feedback positivo isolado da Inibina B sobre as células gonadotróficas.",
+                    "Ocorre durante a fase secretora média (D21), garantindo a viabilidade inicial do embrião antes da produção placentária de hCG."
+                ],
+                correctIndex: 1,
+                explanation: `<strong>Correta: B</strong>. O ciclo começa no fim do ciclo anterior. Quando o corpo lúteo entra em apoptose, estradiol e progesterona despencam. A retirada deste feedback negativo "libera" o eixo, permitindo que o FSH suba sutilmente 2 a 3 dias antes da menstruação, iniciando o recrutamento folicular.<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>A:</strong> Inibina A não gera pico de FSH, pelo contrário.<br>
+                • <strong>C:</strong> Ocorre antes da menstruação iniciar, não no final dela.<br>
+                • <strong>D:</strong> Inibina B faz feedback <em>negativo</em> no FSH no meio da fase folicular.<br>
+                • <strong>E:</strong> Na fase lútea (D21) o FSH está baixo devido à alta progesterona/Inibina A.`
+            },
+            {
+                id: 9,
+                topic: "Tópico 2: Neuroendocrinologia e Eixo Hipotálamo-Hipófise-Ovário",
+                text: "Sobre a ovulação e seus desdobramentos fisiológicos imediatos, assinale a afirmação que descreve com precisão os eventos hormonais e celulares dessa fase:",
+                options: [
+                    "O pico de LH promove o bloqueio definitivo da meiose do oócito, estabilizando a parede folicular para evitar o sangramento intraperitoneal excessivo.",
+                    "A ovulação ocorre tipicamente 24 a 36 horas após o pico de FSH, que é o hormônio primariamente responsável pela formação de enzimas proteolíticas na parede folicular.",
+                    "O pico abrupto de LH determina a retomada da meiose oocitária, a ruptura da parede folicular mediada por prostaglandinas e o início da luteinização das células foliculares.",
+                    "A liberação do óvulo maduro coincide exatamente com o nadir (nível mais baixo) de secreção de LH e estradiol no ciclo menstrual.",
+                    "Após a ovulação, as células da granulosa perdem completamente a capacidade de sintetizar estrogênios, tornando o corpo lúteo um produtor exclusivo de androgênios."
+                ],
+                correctIndex: 2,
+                explanation: `<strong>Correta: C</strong>. O pico ovulatório de LH causa três eventos biológicos chave: (1) retomada da primeira divisão meiótica do oócito; (2) liberação de enzimas e prostaglandinas que rompem a parede do folículo; (3) início imediato da luteinização das células da teca e granulosa.<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>A:</strong> Ele promove a <em>retomada</em> da meiose e a <em>ruptura</em> da parede folicular.<br>
+                • <strong>B:</strong> A ovulação ocorre secundária ao pico de <em>LH</em> (não FSH isoladamente).<br>
+                • <strong>D:</strong> Coincide com picos elevados de hormônios, não com o nadir.<br>
+                • <strong>E:</strong> As células da granulosa luteinizadas continuam produzindo estrogênio no corpo lúteo, embora menos que progesterona.`
+            },
+            {
+                id: 10,
+                topic: "Tópico 2: Neuroendocrinologia e Eixo Hipotálamo-Hipófise-Ovário",
+                text: "A disfunção na pulsatilidade do Hormônio Liberador de Gonadotrofinas (GnRH) é a base de diversas patologias reprodutivas. Sabendo que o GnRH é secretado no sistema porta-hipofisário, qual das seguintes variáveis modula fisiologicamente sua liberação no hipotálamo durante um ciclo ovulatório normal?",
+                options: [
+                    "A progesterona, que na fase folicular precoce atua aumentando a frequência e a amplitude dos pulsos de GnRH, garantindo o pico de LH.",
+                    "Fatores sistêmicos e metabólicos, como o estresse e flutuações de peso, não possuem vias de conexão com os neurônios produtores de GnRH.",
+                    "Níveis moderados de estradiol, que exercem feedback negativo durante a maior parte do ciclo folicular, diminuindo a liberação pulsátil e controlando a secreção hipofisária.",
+                    "A Inibina A, que possui acesso direto através da barreira hematoencefálica para inibir especificamente os receptores dopaminérgicos hipotalâmicos.",
+                    "O hCG, que na ausência de gravidez, mantém um tônus basal de pulsatilidade do GnRH para sustentar o endométrio."
+                ],
+                correctIndex: 2,
+                explanation: `<strong>Correta: C</strong>. A liberação do GnRH é modulada primordialmente pelos esteroides ovarianos. Níveis moderados de estradiol (fase folicular) inibem os neurônios hipotalâmicos, diminuindo a amplitude dos pulsos de GnRH, o que caracteriza o clássico feedback negativo.<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>A:</strong> A progesterona atua inibindo o eixo (na fase lútea).<br>
+                • <strong>B:</strong> Fatores sistêmicos e metabólicos (leptina, estresse) interagem profundamente com o eixo reprodutivo.<br>
+                • <strong>D:</strong> Inibina A atua predominantemente na hipófise anterior diretamente, não via barreira hematoencefálica/dopamina.<br>
+                • <strong>E:</strong> hCG é o hormônio da gravidez; não está envolvido na manutenção do pulso basal no ciclo normal não gravídico.`
+            },
+            {
+                id: 11,
+                topic: "Tópico 2: Neuroendocrinologia e Eixo Hipotálamo-Hipófise-Ovário",
+                text: "Pacientes que monitoram a temperatura corporal basal (TCB) para identificar o período fértil percebem uma elevação térmica de cerca de 0,3°C a 0,5°C na segunda metade do ciclo. Esse fenômeno termogênico é uma consequência direta do predomínio de qual hormônio, e qual estrutura o produz majoritariamente nessa fase?",
+                options: [
+                    "Estradiol; originado pelas células da teca luteinizadas.",
+                    "LH; secretado ativamente de forma contínua pela adeno-hipófise.",
+                    "Inibina B; produzida pelas células da granulosa residuais.",
+                    "Progesterona; secretada abundantemente pelo corpo lúteo.",
+                    "Grelina; originada a partir da sinalização anabólica do endométrio secretor."
+                ],
+                correctIndex: 3,
+                explanation: `<strong>Correta: D</strong>. A progesterona é amplamente secretada pelo corpo lúteo após a ovulação. Ela age no centro termorregulador do hipotálamo, gerando um aumento característico da temperatura corporal basal que persiste ao longo da segunda metade do ciclo.<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>A:</strong> Estradiol não é o fator termogênico.<br>
+                • <strong>B:</strong> LH atua no ovário, não é termogênico, e seus níveis baixam na fase lútea.<br>
+                • <strong>C:</strong> Inibina B é da fase folicular.<br>
+                • <strong>E:</strong> Grelina é hormônio do trato gastrointestinal relacionado à fome.`
+            },
+            {
+                id: 12,
+                topic: "Tópico 2: Neuroendocrinologia e Eixo Hipotálamo-Hipófise-Ovário",
+                text: "Considerando a esteroidogênese ao longo de todo o ciclo menstrual típico de 28 dias, analise o perfil das curvas hormonais circulantes. A alternativa que descreve corretamente o comportamento dessas curvas é:",
+                options: [
+                    "O estradiol apresenta dois picos: um maior na fase folicular tardia (pré-ovulatório) e um menor durante a fase lútea média.",
+                    "A progesterona mantém níveis altos e constantes desde o primeiro dia da menstruação até o momento da implantação embrionária.",
+                    "O LH exibe flutuações basais extremas durante toda a fase lútea, caracterizando pulsos rápidos necessários para manter o corpo albicans.",
+                    "O FSH permanece indetectável durante toda a fase secretora, sendo sua produção completamente abolida pelo estradiol.",
+                    "A Inibina B atinge sua concentração máxima na fase lútea tardia, orquestrando o processo de descamação endometrial."
+                ],
+                correctIndex: 0,
+                explanation: `<strong>Correta: A</strong>. O estradiol apresenta uma curva bimodal: um pico agudo e maior logo antes da ovulação (produzido pelo folículo dominante) e um segundo pico "em platô", menor, produzido pelo corpo lúteo na fase lútea/secretora média.<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>B:</strong> A progesterona é basal na menstruação e fase proliferativa; só ascende após formar o corpo lúteo.<br>
+                • <strong>C:</strong> O LH não exibe pulsos extremos rápidos na fase lútea, e o corpo albicans é apenas cicatriz inativa.<br>
+                • <strong>D:</strong> FSH fica baixo na fase secretora, mas não indetectável; ele mantém flutuações basais.<br>
+                • <strong>E:</strong> Inibina B é típica da fase <em>folicular</em>. Na fase lútea predomina a Inibina A.`
+            },
+
+            // TÓPICO 3
+            {
+                id: 13,
+                topic: "Tópico 3: O Ciclo Endometrial e Correlação Ultrassonográfica",
+                text: "Médica ultrassonografista avalia uma paciente de 30 anos no 12º dia de um ciclo menstrual regular de 28 dias. O laudo descreve: \"Eco endometrial de aspecto trilaminar, hipoecogênico, medindo 9 mm de espessura\". Qual a melhor correlação fisiológica e funcional para esse achado de imagem?",
+                options: [
+                    "O padrão trilaminar denota a fase secretora média, caracterizada por edema estromal intenso e glândulas tortuosas sob ação dominante da progesterona.",
+                    "Reflete um endométrio proliferativo periovulatório típico, submetido a boa estimulação estrogênica recente, sugerindo proximidade da ovulação e receptividade uterina adequada.",
+                    "A espessura de 9 mm e o padrão hipoecogênico indicam hiperplasia endometrial atípica, achado incompatível com um ciclo fisiológico normal.",
+                    "Trata-se do aspecto clássico do endométrio menstrual residual, fortemente refringente devido à isquemia das artérias espiraladas.",
+                    "A imagem hipoecogênica é patognomônica de sangramento de escape, indicando falência precoce do corpo lúteo recém-formado."
+                ],
+                correctIndex: 1,
+                explanation: `<strong>Correta: B</strong>. O achado de endométrio trilaminar e hipoecogênico, medindo tipicamente entre 7 e 11 mm em meio de ciclo, reflete excelente ação do estrogênio folicular e é a marca registrada da fase proliferativa tardia/periovulatória. Demonstra preparo adequado para a janela de implantação.<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>A:</strong> Na fase secretora o endométrio perde as "três linhas" e torna-se uniformemente hiperecogênico sob influência da progesterona.<br>
+                • <strong>C:</strong> Espessura de 9 mm nessa fase é normal, não indica hiperplasia atípica.<br>
+                • <strong>D:</strong> Endométrio menstrual é fino e não forma três linhas.<br>
+                • <strong>E:</strong> O padrão é ótimo pré-fecundação, sem indício de escape ou isquemia.`
+            },
+            {
+                id: 14,
+                topic: "Tópico 3: O Ciclo Endometrial e Correlação Ultrassonográfica",
+                text: "Um ciclo endometrial regular reflete uma integração perfeita com o ciclo ovariano. Em um ciclo com duração total de 35 dias, em que dia ocorreu, mais provavelmente, o pico máximo de secreção de LH? E qual a fase de duração mais variável que justifica esse prolongamento?",
+                options: [
+                    "Dia 14; fase folicular.",
+                    "Dia 21; fase lútea.",
+                    "Dia 14; fase secretora.",
+                    "Dia 21; fase folicular.",
+                    "Dia 28; fase isquêmica."
+                ],
+                correctIndex: 3,
+                explanation: `<strong>Correta: D</strong>. A fase pós-ovulatória (lútea) possui duração estável de ~14 dias. A variabilidade da duração do ciclo se dá pela fase pré-ovulatória (folicular). Em um ciclo de 35 dias, a ovulação ocorreu aproximadamente no dia 21 (35 - 14 = 21). O pico de LH que causa a ovulação aconteceu cerca de 36 horas antes desse evento, portanto perto do dia 20-21.<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>A:</strong> Correto apenas para ciclos curtos de 28 dias.<br>
+                • <strong>B:</strong> A fase mais variável é a folicular, não a lútea.<br>
+                • <strong>C:</strong> Erro na data e na fase identificada como variável.<br>
+                • <strong>E:</strong> A isquemia dura pouco, matemática temporal errada.`
+            },
+            {
+                id: 15,
+                topic: "Tópico 3: O Ciclo Endometrial e Correlação Ultrassonográfica",
+                text: "Uma biópsia endometrial realizada no 24º dia de um ciclo menstrual normal (28 dias) é enviada ao patologista. A análise microscópica que confirmaria o funcionamento adequado do eixo nesta etapa específica revelaria:",
+                options: [
+                    "Estroma denso e compacto, glândulas retilíneas e ausência de mitoses, denotando atrofia pós-menstrual.",
+                    "Epitélio pseudostratificado com intensas figuras de mitose e vasos espiralados em formação inicial, sem presença de secreção.",
+                    "Glândulas tortuosas e dilatadas, epitélio glandular com vacúolos secretores, estroma edemaciado e presença de linfócitos e células NK.",
+                    "Descamação tecidual em massa, necrose hemorrágica difusa e colapso glandular extenso.",
+                    "Proliferação sincicial exuberante com invasão de trofoblasto em meio à decídua, garantindo o diagnóstico de fase folicular viável."
+                ],
+                correctIndex: 2,
+                explanation: `<strong>Correta: C</strong>. O dia 24 do ciclo clássico recai na fase lútea/secretora média. A progesterona no endométrio pré-estrogenizado transforma glândulas em estruturas tortuosas repletas de secreções (vacúolos). O estroma sofre edema e há recrutamento de células NK uterinas (tolerância imunológica).<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>A:</strong> Descreve endométrio atrófico.<br>
+                • <strong>B:</strong> Descreve a fase proliferativa.<br>
+                • <strong>D:</strong> Descreve a menstruação (descamação isquêmica).<br>
+                • <strong>E:</strong> Descreve implantação de gravidez; a questão pede o ciclo normal não fecundado.`
+            },
+            {
+                id: 16,
+                topic: "Tópico 3: O Ciclo Endometrial e Correlação Ultrassonográfica",
+                text: "O mecanismo que desencadeia a menstruação baseia-se em um evento de privação hormonal. Celular e vascularmente, como a queda dos esteroides sexuais ovarianos traduz-se no sangramento menstrual fisiológico?",
+                options: [
+                    "A queda da progesterona causa vasodilatação maciça das veias arqueadas, levando ao ingurgitamento e ruptura espontânea da camada basal.",
+                    "O declínio do estradiol induz apoptose direta dos miócitos uterinos, que expulsam o endométrio secretor por contiguidade.",
+                    "A ausência de hCG provoca a lise imediata das células endoteliais, resultando em trombose generalizada e retenção de sangue no útero.",
+                    "A redução abrupta nos níveis de progesterona e estradiol leva à vasoconstrição intensa e espasmo das artérias espirais, causando isquemia, inflamação local e subsequente descamação da camada funcional.",
+                    "A elevação súbita do FSH e do LH no final do ciclo exerce efeito tóxico sobre as glândulas endometriais, promovendo descamação por acidificação do muco cervical."
+                ],
+                correctIndex: 3,
+                explanation: `<strong>Correta: D</strong>. Se o óvulo não for fecundado, a luteólise do corpo lúteo leva a drástica queda de estradiol e progesterona. Essa falta de suporte causa severa vasoconstrição miometrial e das artérias espiraladas, isquemia tissular e a consequente quebra e descamação da camada funcional (sangramento).<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>A:</strong> A queda de progesterona leva a <em>vasoconstrição</em>, não vasodilatação. A camada basal não descama.<br>
+                • <strong>B:</strong> A descamação advém da necrose do próprio endométrio estromal, não apoptose de músculo (miócitos).<br>
+                • <strong>C:</strong> Fisiologia não depende da ausência de hCG endógeno não existente na mulher não grávida; a causa primária é a retirada de P4/E2.<br>
+                • <strong>E:</strong> A subida modesta do FSH não tem toxicidade sobre glândulas para causar sangramento.`
+            },
+            {
+                id: 17,
+                topic: "Tópico 3: O Ciclo Endometrial e Correlação Ultrassonográfica",
+                text: "Mulher de 25 anos em acompanhamento ultrassonográfico seriado para rastreio de ovulação realiza exame no 3º dia do ciclo (durante o fluxo menstrual). Qual a descrição mais provável do aspecto ecográfico do seu endométrio nesse momento, e qual a camada anatômica que ele primariamente representa?",
+                options: [
+                    "Linha fina, ecogênica (brilhante) e irregular, medindo geralmente menos que 5 mm, representada fundamentalmente pela camada basal remanescente.",
+                    "Mucosa muito espessa, ecogênica e homogênea, superior a 12 mm, correspondendo à camada funcional retida que será expulsa na menstruação seguinte.",
+                    "Endométrio trilaminar bem definido, hipoecogênico, refletindo o início imediato da proliferação epitelial em resposta ao pico de LH.",
+                    "Ausência total de visualização ecográfica da cavidade uterina, fenômeno normal que persiste até o término completo do sangramento.",
+                    "Faixa hipoecogênica única de 8 mm, correspondendo ao estroma luteinizado que resistiu à luteólise do ciclo anterior."
+                ],
+                correctIndex: 0,
+                explanation: `<strong>Correta: A</strong>. Durante a menstruação, o endométrio está descamando. Ao ultrassom, a camada funcional já foi ou está sendo perdida, restando visível apenas um eco central irregular, fino (< 5mm) e ecogênico, que corresponde anatomicamente à camada basal uterina, que persiste para regenerar o próximo tecido.<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>B:</strong> Corresponderia a um endométrio pré-menstrual espesso ou patológico (pólipo/mioma).<br>
+                • <strong>C:</strong> O aspecto trilaminar ocorre muito depois, dependendo de amplo estímulo de estradiol (periovulatório).<br>
+                • <strong>D:</strong> A cavidade uterina quase sempre aparece como uma linha tênue, não "desaparece" totalmente.<br>
+                • <strong>E:</strong> O estroma luteinizado é da fase secretora; com a menstruação ele entra em lise isquêmica e se perde.`
+            },
+            {
+                id: 18,
+                topic: "Tópico 3: O Ciclo Endometrial e Correlação Ultrassonográfica",
+                text: "Ao avaliar ultrassonograficamente uma paciente no 22º dia de um ciclo regular (fase lútea média), o médico observa um endométrio que perdeu o aspecto de \"três linhas\", tornando-se globalmente espesso (cerca de 12 mm) e homogeneamente brilhante (hiperecogênico). Fisiologicamente, essa mudança de ecogenicidade ocorre em virtude de:",
+                options: [
+                    "Necrose celular focal induzida pela aproximação da menstruação, que gera microcalcificações refletoras do som.",
+                    "Edema intersticial massivo que afasta as células endometriais, tornando a cavidade preenchida apenas por líquido anecoico não visualizado.",
+                    "Atividade mitótica acelerada desencadeada pelo pico de estrogênio que ocorre de forma secundária após a ovulação.",
+                    "Estímulo da progesterona sobre a camada funcional, induzindo intenso acúmulo de glicogênio nas glândulas, aumento da tortuosidade vascular e edema, o que reflete mais o feixe de ultrassom.",
+                    "Redução do volume sanguíneo uterino decorrente do feedback negativo dos andrógenos ovarianos, colapsando as glândulas."
+                ],
+                correctIndex: 3,
+                explanation: `<strong>Correta: D</strong>. Após a ovulação, a progesterona dita as regras. Ela promove intenso amadurecimento tecidual, aumentando as tortuosidades vasculares e o acúmulo glandular (glicogênio). Como há mais interfaces e conteúdo tecidual estrutural, o som se reflete em maior quantidade, deixando o aspecto brilhante (hiperecogênico) que apaga as três linhas visualizadas antes na fase estrogênica.<br><br>
+                <em>Por que as outras estão erradas?</em><br>
+                • <strong>A:</strong> Não há necrose focal na fase secretora média; o endométrio reflete vitalidade.<br>
+                • <strong>B:</strong> Líquido anecoico indicaria coleção (sangue/líquido) na cavidade, patológico neste momento. O edema normal torna o tecido brilhante, não escuro/preto (anecoico).<br>
+                • <strong>C:</strong> Progesterona freia as mitoses (fenômeno antiproliferativo); quem induzia mitose era o estradiol.<br>
+                • <strong>E:</strong> O volume sanguíneo <em>aumenta</em> com a tortuosidade das artérias espiraladas, não há redução.`
+            }
+        ];
+
+        let userScore = 0;
+        const answeredQuestions = new Set();
+
+        function renderQuiz() {
+            const container = document.getElementById('questions-area');
+            let currentTopic = "";
+
+            quizData.forEach((q, qIndex) => {
+                // Topic Header
+                if (q.topic !== currentTopic) {
+                    currentTopic = q.topic;
+                    const topicHeader = document.createElement('h3');
+                    topicHeader.className = "text-2xl font-bold text-indigo-700 mt-12 mb-6 border-b-2 border-indigo-200 pb-2";
+                    topicHeader.innerText = currentTopic;
+                    container.appendChild(topicHeader);
+                }
+
+                // Question Card
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-xl shadow-md p-6 mb-6 border border-gray-100 relative";
+                card.id = `question-${q.id}`;
+
+                // Number badge
+                const badge = document.createElement('div');
+                badge.className = "absolute -top-4 -left-4 bg-indigo-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold shadow text-lg";
+                badge.innerText = q.id;
+                card.appendChild(badge);
+
+                // Question text
+                const qText = document.createElement('p');
+                qText.className = "text-lg text-gray-800 font-medium mb-5 mt-2 ml-4 leading-relaxed";
+                qText.innerText = q.text;
+                card.appendChild(qText);
+
+                // Options list
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = "flex flex-col gap-3 ml-4";
+
+                q.options.forEach((optText, optIndex) => {
+                    const btn = document.createElement('button');
+                    const letter = String.fromCharCode(65 + optIndex); // A, B, C...
+                    
+                    btn.className = "option-btn flex items-start p-4 border-2 border-gray-200 rounded-lg text-left w-full bg-gray-50 focus:outline-none";
+                    btn.id = `btn-${q.id}-${optIndex}`;
+                    btn.onclick = () => handleAnswer(q.id, optIndex, q.correctIndex);
+                    
+                    btn.innerHTML = `
+                        <span class="font-bold text-indigo-600 w-8 flex-shrink-0">${letter})</span>
+                        <span class="text-gray-700 leading-snug">${optText}</span>
+                    `;
+                    optionsContainer.appendChild(btn);
+                });
+
+                card.appendChild(optionsContainer);
+
+                // Explanation Box (hidden initially)
+                const explanationBox = document.createElement('div');
+                explanationBox.id = `explanation-${q.id}`;
+                explanationBox.className = "explanation-box mt-6 p-5 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 leading-relaxed text-sm";
+                explanationBox.innerHTML = `
+                    <h4 class="font-bold text-blue-800 mb-2"><i class="fas fa-lightbulb text-yellow-500 mr-2"></i>Gabarito Comentado</h4>
+                    <p>${q.explanation}</p>
+                `;
+                card.appendChild(explanationBox);
+
+                container.appendChild(card);
+            });
+        }
+
+        function handleAnswer(questionId, selectedIndex, correctIndex) {
+            // Prevent multiple answers
+            if (answeredQuestions.has(questionId)) return;
+            answeredQuestions.add(questionId);
+
+            const isCorrect = (selectedIndex === correctIndex);
+            
+            // Update score
+            if (isCorrect) {
+                userScore++;
+                document.getElementById('score').innerText = userScore;
+            }
+
+            // Get all buttons for this question
+            const qData = quizData.find(q => q.id === questionId);
+            
+            qData.options.forEach((_, index) => {
+                const btn = document.getElementById(`btn-${questionId}-${index}`);
+                btn.classList.add('option-disabled');
+                btn.disabled = true;
+
+                // Color mapping
+                if (index === correctIndex) {
+                    btn.classList.add('option-correct');
+                    btn.classList.remove('bg-gray-50', 'border-gray-200');
+                    btn.innerHTML += ' <i class="fas fa-check-circle ml-auto text-green-600 text-xl"></i>';
+                } else if (index === selectedIndex && !isCorrect) {
+                    btn.classList.add('option-incorrect');
+                    btn.classList.remove('bg-gray-50', 'border-gray-200');
+                    btn.innerHTML += ' <i class="fas fa-times-circle ml-auto text-red-600 text-xl"></i>';
+                }
+            });
+
+            // Show explanation
+            document.getElementById(`explanation-${questionId}`).style.display = 'block';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', renderQuiz);
+    </script>
+</body>
+</html>
